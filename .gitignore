@@ -1,0 +1,4 @@
+.sandbox/
+*.wasm
+node_modules/
+.env
