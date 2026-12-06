@@ -21,10 +21,20 @@ The demo includes a deterministic mock and supports optional inference with mode
 
 [Experiment 02: source and instructions](02-mobile-ai-agent/README.md)
 
+## 03 — Modular application
+
+A versioned manifest selects separately compiled WASI Preview 1 modules for a small order calculation. With the same Node.js host and C subtotal module, the C baseline totals 3240 cents, a Rust discount replacement totals 2880 cents, and an added C flat discount totals 2755 cents.
+
+The demo uses independently pinned modules and bounded Wasmtime execution. The reproduction instructions and verification cover one order pipeline on Windows x64.
+
+[Experiment 03: source and instructions](03-modular-application/README.md)
+
 ## 日本語
 
 Project BABYLONは、WebAssembly/WASIを使った実用的なソフトウェアの可能性を探る研究開発計画です。実験01では、データと計算プログラムを一つのJSON文書に格納し、明示的な実行によって結果を再計算します。
 
 実験02では、WASIモジュールと短いタスク、補足情報、処理状態をJSONに格納します。明示的な2回の実行でタスクを分類・要約し、分類後のJSONを別のディレクトリに移して処理を再開できます。
+
+実験03では、注文計算を独立したWASIモジュールに分けます。ホストと小計モジュールを共通に使い、マニフェストで割引モジュールを差し替えたり追加したりします。
 
 これは技術実証であり、任意の文書を安全に実行できるという主張ではありません。公開実験と製品開発は別々に管理します。
