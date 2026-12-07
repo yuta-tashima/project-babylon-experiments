@@ -37,6 +37,12 @@ The demo covers reproducibility for this calculation. The receipt carries unsign
 
 [Experiment 04: source and instructions](04-verifiable-computation/README.md)
 
+## 05 — Self-modifying software
+
+A pinned WASI lookup module measures its own work and proposes switching to a second pinned module. An explicit host command checks both guests against an independent lookup oracle before changing the active checkpoint. On nine queries, the switch reduces logical lookup probes from 476 to 48 with the same results. Fresh processes load the new selection, and explicit rollback restores the original module.
+
+[Experiment 05: source and instructions](05-self-modifying-software/README.md)
+
 ## 日本語
 
 Project BABYLONは、WebAssembly/WASIを使った実用的なソフトウェアの可能性を探る研究開発計画です。実験01では、データと計算プログラムを一つのJSON文書に格納し、明示的な実行によって結果を再計算します。
@@ -46,5 +52,7 @@ Project BABYLONは、WebAssembly/WASIを使った実用的なソフトウェア�
 実験03では、注文計算を独立したWASIモジュールに分けます。ホストと小計モジュールを共通に使い、マニフェストで割引モジュールを差し替えたり追加したりします。
 
 実験04では、サンプル請求書の入力、WASI計算モジュール、計算結果をJSONに格納します。独立に取得したモジュールのハッシュを指定してローカルで再実行し、結果を照合します。入力のハッシュも別途指定できます。
+
+実験05では、WASI検索モジュールが探索回数を計測し、別のモジュールへの切り替えを提案します。明示的なコマンドで両方の結果を独立した参照実装と照合し、チェックポイントを更新します。9件の検索で結果は一致し、探索回数は476回から48回に減りました。新しいプロセスにも選択が引き継がれ、明示的なロールバックで元に戻せます。
 
 これは技術実証であり、任意の文書を安全に実行できるという主張ではありません。公開実験と製品開発は別々に管理します。
