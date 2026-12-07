@@ -43,6 +43,16 @@ A pinned WASI lookup module measures its own work and proposes switching to a se
 
 [Experiment 05: source and instructions](05-self-modifying-software/README.md)
 
+## 06 — Distributed computing
+
+Independent local processes run a pinned WASI aggregation over 4,096 synthetic records in four shards. A coordinator with two worker slots collects receipts out of dispatch order, retries one failed shard, and checks exact coverage and arithmetic with a BigInt oracle. Serial dispatch, concurrent dispatch, and offline receipt collection publish identical aggregate bytes.
+
+[Experiment 06: source and instructions](06-distributed-computing/README.md)
+
+## First-phase technical summary
+
+Experiments 01–06 explore portable executable documents, resumable agent checkpoints, replaceable WASI modules, local computation replay, checked module selection and rollback, and local shard dispatch with offline receipt verification. The public repository contains the technical demonstrations. Product development is managed separately.
+
 ## 日本語
 
 Project BABYLONは、WebAssembly/WASIを使った実用的なソフトウェアの可能性を探る研究開発計画です。実験01では、データと計算プログラムを一つのJSON文書に格納し、明示的な実行によって結果を再計算します。
@@ -54,5 +64,7 @@ Project BABYLONは、WebAssembly/WASIを使った実用的なソフトウェア�
 実験04では、サンプル請求書の入力、WASI計算モジュール、計算結果をJSONに格納します。独立に取得したモジュールのハッシュを指定してローカルで再実行し、結果を照合します。入力のハッシュも別途指定できます。
 
 実験05では、WASI検索モジュールが探索回数を計測し、別のモジュールへの切り替えを提案します。明示的なコマンドで両方の結果を独立した参照実装と照合し、チェックポイントを更新します。9件の検索で結果は一致し、探索回数は476回から48回に減りました。新しいプロセスにも選択が引き継がれ、明示的なロールバックで元に戻せます。
+
+実験06では、4,096件の合成データを4分割して、同じPC上の独立したワーカープロセスでWASI集計を実行します。2つの実行枠で完了順に結果を受け取り、失敗した1区画だけを再試行します。各区画の範囲と計算結果をBigIntで検証し、保存したレシートからオフラインでも同じ集計ファイルを生成できます。
 
 これは技術実証であり、任意の文書を安全に実行できるという主張ではありません。公開実験と製品開発は別々に管理します。
