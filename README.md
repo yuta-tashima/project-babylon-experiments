@@ -29,6 +29,14 @@ The demo uses independently pinned modules and bounded Wasmtime execution. The r
 
 [Experiment 03: source and instructions](03-modular-application/README.md)
 
+## 04 — Verifiable computation
+
+A JSON receipt carries a synthetic invoice, a WASI Preview 1 calculation, and a claimed result. Local replay with an independently pinned module reproduces a 5400-cent subtotal, a 2000-cent payment, and a 3400-cent balance. An optional independent input pin binds the replay to the expected invoice.
+
+The demo covers reproducibility for this calculation. The receipt carries unsigned producer claims, and verification consists of running the module locally.
+
+[Experiment 04: source and instructions](04-verifiable-computation/README.md)
+
 ## 日本語
 
 Project BABYLONは、WebAssembly/WASIを使った実用的なソフトウェアの可能性を探る研究開発計画です。実験01では、データと計算プログラムを一つのJSON文書に格納し、明示的な実行によって結果を再計算します。
@@ -36,5 +44,7 @@ Project BABYLONは、WebAssembly/WASIを使った実用的なソフトウェア�
 実験02では、WASIモジュールと短いタスク、補足情報、処理状態をJSONに格納します。明示的な2回の実行でタスクを分類・要約し、分類後のJSONを別のディレクトリに移して処理を再開できます。
 
 実験03では、注文計算を独立したWASIモジュールに分けます。ホストと小計モジュールを共通に使い、マニフェストで割引モジュールを差し替えたり追加したりします。
+
+実験04では、サンプル請求書の入力、WASI計算モジュール、計算結果をJSONに格納します。独立に取得したモジュールのハッシュを指定してローカルで再実行し、結果を照合します。入力のハッシュも別途指定できます。
 
 これは技術実証であり、任意の文書を安全に実行できるという主張ではありません。公開実験と製品開発は別々に管理します。
